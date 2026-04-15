@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GasLit Demo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px;
+    }
+
+    .iphone {
+      position: relative;
+      width: 420px;
+      background: #141414;
+      border-radius: 54px;
+      padding: 16px;
+      border: 1.5px solid #282828;
+      box-shadow:
+        0 0 0 1px #0a0a0a,
+        0 40px 80px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .iphone::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      top: 110px;
+      width: 3px;
+      height: 34px;
+      background: #1e1e1e;
+      border-radius: 2px 0 0 2px;
+      box-shadow: 0 44px 0 #1e1e1e, 0 88px 0 #1e1e1e;
+    }
+
+    .iphone::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 150px;
+      width: 3px;
+      height: 64px;
+      background: #1e1e1e;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .dynamic-island {
+      width: 140px;
+      height: 36px;
+      background: #0a0a0a;
+      border-radius: 20px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #1a1a1a;
+    }
+
+    .di-cam { width: 10px; height: 10px; border-radius: 50%; background: #111; border: 1px solid #222; }
+    .di-face { width: 6px; height: 6px; border-radius: 50%; background: #111; border: 1px solid #1a1a1a; }
+
+    .screen-wrap {
+      border-radius: 40px;
+      overflow: hidden;
+      background: #f0f4ff;
+    }
+
+    .status-bar {
+      background: #f0f4ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 22px 6px;
+    }
+
+    .status-time { font-family: sans-serif; font-size: 14px; font-weight: 600; color: #0a1628; }
+    .status-icons { display: flex; align-items: center; gap: 5px; }
+
+    .app-frame {
+      width: 390px;
+      height: 750px;
+      border: none;
+      display: block;
+      transform-origin: top left;
+      transform: scale(0.9);
+      width: calc(100% / 0.9);
+      margin-bottom: calc(-750px * 0.1);
+    }
+
+    .home-indicator {
+      background: #f0f4ff;
+      padding: 10px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-bar { width: 120px; height: 5px; background: rgba(10,22,40,0.15); border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div class="iphone">
+    <div class="dynamic-island">
+      <div class="di-cam"></div>
+      <div class="di-face"></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="#0a1628"><rect x="0" y="4" width="3" height="7" rx="1"/><rect x="4.5" y="2.5" width="3" height="8.5" rx="1"/><rect x="9" y="0.5" width="3" height="10.5" rx="1"/><rect x="13.5" y="3" width="2" height="8" rx="1" opacity="0.3"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="#0a1628"><path d="M7.5 2.5C9.8 2.5 11.9 3.5 13.3 5.1L14.5 3.8C12.8 1.9 10.3 0.7 7.5 0.7C4.7 0.7 2.2 1.9 0.5 3.8L1.7 5.1C3.1 3.5 5.2 2.5 7.5 2.5Z" opacity="0.3"/><path d="M7.5 5C9 5 10.4 5.6 11.4 6.7L12.6 5.4C11.3 4 9.5 3.2 7.5 3.2C5.5 3.2 3.7 4 2.4 5.4L3.6 6.7C4.6 5.6 6 5 7.5 5Z" opacity="0.6"/><circle cx="7.5" cy="9" r="1.5"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="#0a1628" stroke-opacity="0.35"/><rect x="2" y="2" width="14" height="8" rx="2" fill="#0a1628"/><path d="M23 4v4a2 2 0 0 0 0-4Z" fill="#0a1628" fill-opacity="0.4"/></svg>
+        </div>
+      </div>
+      <iframe
+        class="app-frame"
+        srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+  <meta charset=&quot;UTF-8&quot;/>
+  <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;/>
+  <title>GasLit 🔥</title>
+  <link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;/>
+  <link href=&quot;https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #f0f4ff;
+      font-family: &#39;Barlow&#39;, sans-serif;
+      color: #0a1628;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: &#39;&#39;;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 31px,
+        rgba(100,140,255,0.18) 31px, rgba(100,140,255,0.18) 32px
+      );
+    }
+    body::after {
+      content: &#39;&#39;;
+      position: fixed;
+      top: 0; bottom: 0; left: 72px;
+      width: 1.5px;
+      background: rgba(220,100,100,0.22);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(240,244,255,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(100,140,255,0.2);
+      height: 62px; display: flex; align-items: center;
+    }
+    #header-inner {
+      max-width: 860px; width: 100%; margin: 0 auto;
+      padding: 0 88px 0 96px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    #logo { font-family: &#39;Bebas Neue&#39;, sans-serif; font-size: 28px; letter-spacing: 0.06em; color: #0a1628; }
+    #nav { display: flex; gap: 32px; }
+    .nav-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: &#39;Barlow&#39;, sans-serif; font-size: 12px;
+      letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+      padding: 6px 0; color: #0a1628; opacity: 0.45; transition: opacity 0.2s;
+      border-bottom: 2.5px solid transparent;
+    }
+    .nav-btn.active { opacity: 1; border-bottom-color: #0a1628; }
+    .nav-btn:hover { opacity: 0.75; }
+
+    #app {
+      max-width: 860px; margin: 0 auto;
+      padding: 52px 88px 100px 96px;
+      position: relative; z-index: 1;
+    }
+
+    .view { display: none; animation: fadeIn 0.45s ease-out; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-family: &#39;Bebas Neue&#39;, sans-serif; font-size: 72px;
+      line-height: 0.95; letter-spacing: 0.02em; color: #0a1628; margin-bottom: 16px;
+    }
+    .page-subtitle {
+      font-size: 15px; color: #4a6090; line-height: 1.6;
+      max-width: 460px; margin-bottom: 44px;
+    }
+
+    .input-block { margin-bottom: 20px; }
+    .input-label {
+      font-family: &#39;Barlow Condensed&#39;, sans-serif; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #0a1628;
+      opacity: 0.45; margin-bottom: 8px;
+    }
+    .input-box {
+      background: #fff; border: 2px solid rgba(10,22,40,0.15); border-radius: 6px;
+      padding: 4px 2px; box-shadow: 0 2px 12px rgba(10,22,40,0.06);
+    }
+    .text-input {
+      width: 100%; border: none; background: transparent;
+      font-family: &#39;Barlow&#39;, sans-serif; font-size: 15px; line-height: 1.85;
+      padding: 14px 16px; resize: none; outline: none;
+      color: #0a1628; border-radius: 6px; min-height: 110px;
+    }
+    .text-input::placeholder { color: rgba(10,22,40,0.28); font-style: italic; }
+    .text-input:focus { box-shadow: inset 0 0 0 2px rgba(26,86,219,0.25); }
+
+    .input-divider {
+      display: flex; align-items: center; gap: 14px; margin: 20px 0;
+    }
+    .input-divider::before, .input-divider::after {
+      content: &#39;&#39;; flex: 1; height: 1.5px; background: rgba(10,22,40,0.08);
+    }
+    .input-divider span {
+      font-family: &#39;Barlow Condensed&#39;, sans-serif; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #0a1628; opacity: 0.3;
+    }
+
+    #btn-row { display: flex; gap: 14px; align-items: center; margin-top: 24px; }
+    #analyze-btn {
+      font-family: &#39;Bebas Neue&#39;, sans-serif; font-size: 22px; letter-spacing: 0.12em;
+      border: none; padding: 14px 52px; cursor: pointer; transition: all 0.2s;
+      border-radius: 3px; background: #0a1628; color: #f0f4ff;
+    }
+    #analyze-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    #analyze-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(10,22,40,0.25); }
+
+    #clear-btn {
+      background: none; border: 2px solid #0a1628;
+      font-family: &#39;Barlow Condensed&#39;, sans-serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 26px;
+      cursor: pointer; border-radius: 3px; color: #0a1628; opacity: 0.5;
+      transition: opacity 0.2s; display: none;
+    }
+    #clear-btn:hover { opacity: 1; }
+
+    .back-btn {
+      background: none; border: none;
+      font-family: &#39;Barlow Condensed&#39;, sans-serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+      color: #0a1628; opacity: 0.45; display: flex; align-items: center;
+      gap: 8px; margin-bottom: 36px; transition: opacity 0.2s;
+    }
+    .back-btn:hover { opacity: 1; }
+
+    .dots { display: inline-flex; gap: 5px; align-items: center; vertical-align: middle; margin-right: 8px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #f0f4ff; animation: pulse 1.2s ease-in-out infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.2; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    #error-msg { color: #c81e1e; font-size: 14px; margin-top: 14px; display: none; }
+
+    .section-label {
+      font-family: &#39;Barlow Condensed&#39;, sans-serif; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.18em; text-transform: uppercase; color: #0a1628;
+      opacity: 0.4; margin-bottom: 14px; margin-top: 32px;
+    }
+    .section-label.blue { color: #1a56db; opacity: 1; }
+    .section-label.red  { color: #c81e1e; opacity: 1; }
+
+    .divider { height: 2px; background: rgba(10,22,40,0.08); margin: 32px 0; }
+    .you-said { font-style: italic; font-size: 15px; color: #4a6090; line-height: 1.7; }
+
+    .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+    .result-card { border-radius: 4px; padding: 20px 22px; margin-bottom: 12px; }
+    .card-blue { background: #fff; border-left: 5px solid #1a56db; }
+    .card-red  { background: #fff; border-left: 5px solid #c81e1e; }
+    .card-tag {
+      font-family: &#39;Barlow Condensed&#39;, sans-serif; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .tag-blue { color: #1a56db; }
+    .tag-red  { color: #c81e1e; }
+    .card-text { font-size: 15px; font-weight: 600; line-height: 1.55; color: #111; margin-bottom: 8px; }
+    .card-note { font-size: 13px; line-height: 1.65; color: #555; }
+
+    .summary-box { background: #0a1628; border-radius: 4px; padding: 28px 32px; margin-top: 8px; }
+    .summary-label {
+      font-family: &#39;Barlow Condensed&#39;, sans-serif; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,244,255,0.4); margin-bottom: 12px;
+    }
+    .summary-text { font-size: 17px; font-weight: 500; line-height: 1.75; color: #f0f4ff; }
+
+    .history-title { font-family: &#39;Bebas Neue&#39;, sans-serif; font-size: 56px; letter-spacing: 0.04em; color: #0a1628; margin-bottom: 6px; line-height: 1; }
+    .history-subtitle { font-size: 14px; color: #4a6090; margin-bottom: 36px; }
+    .history-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .history-col-header { font-family: &#39;Bebas Neue&#39;, sans-serif; font-size: 30px; letter-spacing: 0.06em; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 3px solid currentColor; }
+    .history-item { background: #fff; border-radius: 4px; padding: 15px 18px; margin-bottom: 10px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .history-item:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(10,22,40,0.12); }
+    .history-item.blue-item { border-left: 4px solid #1a56db; }
+    .history-item.red-item  { border-left: 4px solid #c81e1e; }
+    .history-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #999; margin-bottom: 5px; }
+    .history-preview { font-size: 13px; color: #333; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .history-count { font-family: &#39;Barlow Condensed&#39;, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 8px; opacity: 0.7; }
+    .empty-col { font-size: 13px; color: #aaa; }
+  </style>
+
+<style>
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  #header { position: relative !important; }
+  #app {
+    padding: 24px 48px 60px 56px !important;
+  }
+  .page-title { font-size: 48px !important; }
+  .page-subtitle { font-size: 13px !important; margin-bottom: 24px !important; }
+  .text-input { min-height: 70px !important; font-size: 13px !important; padding: 10px 12px !important; }
+  #analyze-btn { font-size: 18px !important; padding: 10px 36px !important; }
+  #btn-row { margin-top: 16px !important; }
+  .input-block { margin-bottom: 12px !important; }
+  .input-divider { margin: 12px 0 !important; }
+  body::before, body::after { display: none !important; }
+</style>
+</head>
+<body>
+
+  <div id=&quot;header&quot;>
+    <div id=&quot;header-inner&quot;>
+      <span id=&quot;logo&quot;>GasLit 🔥</span>
+      <div id=&quot;nav&quot;>
+        <button class=&quot;nav-btn active&quot; onclick=&quot;showView(&#39;main&#39;)&quot; id=&quot;nav-main&quot;>Analyze</button>
+        <button class=&quot;nav-btn&quot; onclick=&quot;showView(&#39;history&#39;)&quot; id=&quot;nav-history&quot;>History</button>
+      </div>
+    </div>
+  </div>
+
+  <div id=&quot;app&quot;>
+
+    <!-- INPUT VIEW -->
+    <div class=&quot;view active&quot; id=&quot;view-main&quot;>
+      <h1 class=&quot;page-title&quot;>What did<br/>they say?</h1>
+      <p class=&quot;page-subtitle&quot;>Add their exact words, the context, or both. The more you give — the sharper the read.</p>
+
+      <div class=&quot;input-block&quot;>
+        <div class=&quot;input-label&quot;>Their exact words</div>
+        <div class=&quot;input-box&quot;>
+          <textarea class=&quot;text-input&quot; id=&quot;input-exact&quot; oninput=&quot;onInput()&quot; placeholder=&#39;&quot;You are too sensitive. I was just being honest with you.&quot;&#39;></textarea>
+        </div>
+      </div>
+
+      <div class=&quot;input-divider&quot;><span>+ situation</span></div>
+
+      <div class=&quot;input-block&quot;>
+        <div class=&quot;input-label&quot;>The context behind it</div>
+        <div class=&quot;input-box&quot;>
+          <textarea class=&quot;text-input&quot; id=&quot;input-situation&quot; oninput=&quot;onInput()&quot; placeholder=&quot;e.g. This was after I told them their comment hurt me. They say things like this every time I bring up how I feel...&quot;></textarea>
+        </div>
+      </div>
+
+      <div id=&quot;btn-row&quot;>
+        <button id=&quot;analyze-btn&quot; onclick=&quot;analyze()&quot; disabled>Analyze</button>
+        <button id=&quot;clear-btn&quot; onclick=&quot;clearInputs()&quot;>Clear</button>
+      </div>
+      <p id=&quot;error-msg&quot;></p>
+    </div>
+
+    <!-- RESULTS VIEW -->
+    <div class=&quot;view&quot; id=&quot;view-result&quot;>
+      <button class=&quot;back-btn&quot; onclick=&quot;showView(&#39;main&#39;)&quot;>← New Analysis</button>
+      <div class=&quot;section-label&quot; style=&quot;margin-top:0&quot;>You said</div>
+      <p class=&quot;you-said&quot; id=&quot;result-input-echo&quot;></p>
+      <div class=&quot;divider&quot;></div>
+      <div class=&quot;results-grid&quot;>
+        <div>
+          <div class=&quot;section-label blue&quot;>✓ What&#39;s Genuine</div>
+          <div id=&quot;genuine-cards&quot;></div>
+        </div>
+        <div>
+          <div class=&quot;section-label red&quot;>✗ What&#39;s Questionable</div>
+          <div id=&quot;questionable-cards&quot;></div>
+        </div>
+      </div>
+      <div class=&quot;section-label&quot; style=&quot;margin-top:36px&quot;>The Verdict</div>
+      <div class=&quot;summary-box&quot;>
+        <div class=&quot;summary-label&quot;>Reality Check</div>
+        <p class=&quot;summary-text&quot; id=&quot;verdict-text&quot;></p>
+      </div>
+    </div>
+
+    <!-- HISTORY VIEW -->
+    <div class=&quot;view&quot; id=&quot;view-history&quot;>
+      <h2 class=&quot;history-title&quot;>Your History</h2>
+      <p class=&quot;history-subtitle&quot;>Patterns live here. Click any entry to review.</p>
+      <div id=&quot;history-content&quot;></div>
+    </div>
+
+    <!-- HISTORY DETAIL VIEW -->
+    <div class=&quot;view&quot; id=&quot;view-history-detail&quot;>
+      <button class=&quot;back-btn&quot; onclick=&quot;showView(&#39;history&#39;)&quot;>← Back to History</button>
+      <div class=&quot;section-label&quot; id=&quot;detail-meta&quot; style=&quot;margin-top:0&quot;></div>
+      <p class=&quot;you-said&quot; id=&quot;detail-echo&quot;></p>
+      <div class=&quot;divider&quot;></div>
+      <div class=&quot;results-grid&quot;>
+        <div>
+          <div class=&quot;section-label blue&quot;>✓ What&#39;s Genuine</div>
+          <div id=&quot;detail-genuine&quot;></div>
+        </div>
+        <div>
+          <div class=&quot;section-label red&quot;>✗ What&#39;s Questionable</div>
+          <div id=&quot;detail-questionable&quot;></div>
+        </div>
+      </div>
+      <div class=&quot;section-label&quot; style=&quot;margin-top:36px&quot;>The Verdict</div>
+      <div class=&quot;summary-box&quot;>
+        <div class=&quot;summary-label&quot;>Reality Check</div>
+        <p class=&quot;summary-text&quot; id=&quot;detail-verdict&quot;></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = &#39;gaslit-history-v4&#39;;
+    const API_KEY = &#39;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&#39;;
+
+    const SYSTEM_PROMPT = `You are GasLit — a brutally direct, empowering AI that helps people process what others say about them.
+
+You will receive their exact words and/or the situation around it. Use BOTH together for the most accurate read.
+
+Your job:
+1. Identify GENUINE items (affirming, constructive, true) from everything provided
+2. Identify QUESTIONABLE items (undermining, manipulative, gaslighting, projection) from everything provided
+3. For each questionable item, explain the psychology behind it — make it about THEM, not the user
+4. Give a Reality Summary — 2-4 sentences. Direct. Empowering. What&#39;s real, what&#39;s noise, what to carry forward.
+5. Set &quot;outcome&quot;: &quot;red&quot; if more questionable, &quot;blue&quot; if more genuine
+
+Respond ONLY in this exact JSON format, no markdown, no preamble:
+{
+  &quot;outcome&quot;: &quot;red&quot;,
+  &quot;genuine&quot;: [{ &quot;text&quot;: &quot;the genuine thing&quot;, &quot;note&quot;: &quot;why this is real and worth keeping&quot; }],
+  &quot;questionable&quot;: [{ &quot;text&quot;: &quot;the questionable thing&quot;, &quot;backstory&quot;: &quot;direct psychology — about THEM not the user&quot; }],
+  &quot;summary&quot;: &quot;2-4 sentences. Direct and empowering.&quot;
+}`;
+
+    let history = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) history = JSON.parse(saved);
+    } catch(err) {}
+
+    function updateNavCount() {
+      document.getElementById(&#39;nav-history&#39;).textContent =
+        history.length > 0 ? &#39;History (&#39; + history.length + &#39;)&#39; : &#39;History&#39;;
+    }
+    updateNavCount();
+
+    function showView(name) {
+      document.querySelectorAll(&#39;.view&#39;).forEach(v => v.classList.remove(&#39;active&#39;));
+      document.getElementById(&#39;view-&#39; + name).classList.add(&#39;active&#39;);
+      document.querySelectorAll(&#39;.nav-btn&#39;).forEach(b => b.classList.remove(&#39;active&#39;));
+      if (name === &#39;main&#39; || name === &#39;result&#39;) document.getElementById(&#39;nav-main&#39;).classList.add(&#39;active&#39;);
+      if (name === &#39;history&#39; || name === &#39;history-detail&#39;) document.getElementById(&#39;nav-history&#39;).classList.add(&#39;active&#39;);
+      if (name === &#39;history&#39;) renderHistory();
+    }
+
+    function onInput() {
+      const exact = document.getElementById(&#39;input-exact&#39;).value.trim();
+      const situation = document.getElementById(&#39;input-situation&#39;).value.trim();
+      const hasInput = !!(exact || situation);
+      document.getElementById(&#39;analyze-btn&#39;).disabled = !hasInput;
+      document.getElementById(&#39;clear-btn&#39;).style.display = hasInput ? &#39;block&#39; : &#39;none&#39;;
+    }
+
+    function clearInputs() {
+      document.getElementById(&#39;input-exact&#39;).value = &#39;&#39;;
+      document.getElementById(&#39;input-situation&#39;).value = &#39;&#39;;
+      onInput();
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&amp;/g,&#39;&amp;amp;&#39;).replace(/</g,&#39;&amp;lt;&#39;)
+        .replace(/>/g,&#39;&amp;gt;&#39;).replace(/&quot;/g,&#39;&amp;quot;&#39;);
+    }
+
+    function renderCards(container, items, type) {
+      if (!items || items.length === 0) {
+        container.innerHTML = &#39;<div class=&quot;result-card &#39; + (type === &#39;blue&#39; ? &#39;card-blue&#39; : &#39;card-red&#39;) + &#39;&quot;><p class=&quot;card-note&quot; style=&quot;font-style:italic&quot;>Nothing &#39; + (type === &#39;blue&#39; ? &#39;genuine&#39; : &#39;questionable&#39;) + &#39; found here.</p></div>&#39;;
+        return;
+      }
+      container.innerHTML = items.map(function(item) {
+        return &#39;<div class=&quot;result-card &#39; + (type === &#39;blue&#39; ? &#39;card-blue&#39; : &#39;card-red&#39;) + &#39;&quot;>&#39; +
+          &#39;<div class=&quot;card-tag &#39; + (type === &#39;blue&#39; ? &#39;tag-blue&#39; : &#39;tag-red&#39;) + &#39;&quot;>&#39; + (type === &#39;blue&#39; ? &#39;Real&#39; : &#39;Theirs&#39;) + &#39;</div>&#39; +
+          &#39;<p class=&quot;card-text&quot;>&quot;&#39; + esc(item.text) + &#39;&quot;</p>&#39; +
+          &#39;<p class=&quot;card-note&quot;>&#39; + esc(type === &#39;blue&#39; ? item.note : item.backstory) + &#39;</p>&#39; +
+          &#39;</div>&#39;;
+      }).join(&#39;&#39;);
+    }
+
+    async function analyze() {
+      const exactVal = document.getElementById(&#39;input-exact&#39;).value.trim();
+      const situationVal = document.getElementById(&#39;input-situation&#39;).value.trim();
+      if (!exactVal &amp;&amp; !situationVal) return;
+
+      const btn = document.getElementById(&#39;analyze-btn&#39;);
+      btn.disabled = true;
+      btn.innerHTML = &#39;<span class=&quot;dots&quot;><span class=&quot;dot&quot;></span><span class=&quot;dot&quot;></span><span class=&quot;dot&quot;></span></span>Analyzing&#39;;
+      document.getElementById(&#39;error-msg&#39;).style.display = &#39;none&#39;;
+
+      let userPrompt = &#39;&#39;;
+      if (exactVal) userPrompt += &#39;WHAT THEY SAID:\n&quot;&#39; + exactVal + &#39;&quot;\n\n&#39;;
+      if (situationVal) userPrompt += &#39;THE SITUATION / CONTEXT:\n&#39; + situationVal;
+      userPrompt = userPrompt.trim();
+
+      try {
+        const response = await fetch(&#39;https://api.anthropic.com/v1/messages&#39;, {
+          method: &#39;POST&#39;,
+          headers: {
+            &#39;Content-Type&#39;: &#39;application/json&#39;,
+            &#39;x-api-key&#39;: API_KEY,
+            &#39;anthropic-version&#39;: &#39;2023-06-01&#39;
+          },
+          body: JSON.stringify({
+            model: &#39;claude-sonnet-4-20250514&#39;,
+            max_tokens: 1000,
+            system: SYSTEM_PROMPT,
+            messages: [{ role: &#39;user&#39;, content: userPrompt }]
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.error) throw new Error(data.error.message || &#39;API error&#39;);
+
+        const text = (data.content || []).map(function(b) { return b.text || &#39;&#39;; }).join(&#39;&#39;);
+        const clean = text.replace(/```json|```/g, &#39;&#39;).trim();
+        const parsed = JSON.parse(clean);
+
+        const preview = exactVal || situationVal;
+        const echoText = preview.length > 200 ? preview.slice(0,200) + &#39;…&#39; : preview;
+
+        const entry = {
+          id: Date.now(),
+          date: new Date().toLocaleDateString(&#39;en-US&#39;, { month: &#39;short&#39;, day: &#39;numeric&#39;, year: &#39;numeric&#39; }),
+          exact: exactVal,
+          situation: situationVal,
+          result: parsed
+        };
+
+        history = [entry].concat(history).slice(0, 50);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch(e) {}
+        updateNavCount();
+
+        document.getElementById(&#39;result-input-echo&#39;).textContent = &#39;&quot;&#39; + echoText + &#39;&quot;&#39;;
+        renderCards(document.getElementById(&#39;genuine-cards&#39;), parsed.genuine, &#39;blue&#39;);
+        renderCards(document.getElementById(&#39;questionable-cards&#39;), parsed.questionable, &#39;red&#39;);
+        document.getElementById(&#39;verdict-text&#39;).textContent = parsed.summary || &#39;&#39;;
+
+        showView(&#39;result&#39;);
+
+      } catch(err) {
+        console.error(err);
+        var errEl = document.getElementById(&#39;error-msg&#39;);
+        errEl.textContent = &#39;Something went wrong — check your API key is correct and try again.&#39;;
+        errEl.style.display = &#39;block&#39;;
+      }
+
+      btn.disabled = false;
+      btn.textContent = &#39;Analyze&#39;;
+    }
+
+    function renderHistory() {
+      var container = document.getElementById(&#39;history-content&#39;);
+      if (history.length === 0) {
+        container.innerHTML = &#39;<p style=&quot;color:#4a6090;font-size:15px&quot;>No entries yet. Run your first analysis.</p>&#39;;
+        return;
+      }
+
+      var blueEntries = history.filter(function(en) { return en.result &amp;&amp; en.result.outcome === &#39;blue&#39;; });
+      var redEntries  = history.filter(function(en) { return !en.result || en.result.outcome !== &#39;blue&#39;; });
+
+      function makeItem(entry, color) {
+        var preview = entry.exact || entry.situation || &#39;&#39;;
+        return &#39;<div class=&quot;history-item &#39; + color + &#39;-item&quot; onclick=&quot;openHistoryDetail(&#39; + entry.id + &#39;)&quot;>&#39; +
+          &#39;<div class=&quot;history-meta&quot;>&#39; + esc(entry.date) + &#39;</div>&#39; +
+          &#39;<div class=&quot;history-preview&quot;>&#39; + esc(preview) + &#39;</div>&#39; +
+          &#39;<div class=&quot;history-count&quot; style=&quot;color:&#39; + (color === &#39;blue&#39; ? &#39;#1a56db&#39; : &#39;#c81e1e&#39;) + &#39;&quot;>&#39; +
+            ((entry.result &amp;&amp; entry.result.genuine) ? entry.result.genuine.length : 0) + &#39; genuine · &#39; +
+            ((entry.result &amp;&amp; entry.result.questionable) ? entry.result.questionable.length : 0) + &#39; questionable&#39; +
+          &#39;</div></div>&#39;;
+      }
+
+      container.innerHTML = &#39;<div class=&quot;history-columns&quot;>&#39; +
+        &#39;<div><div class=&quot;history-col-header&quot; style=&quot;color:#1a56db&quot;>Genuine</div>&#39; +
+          (blueEntries.length === 0 ? &#39;<p class=&quot;empty-col&quot;>None yet</p>&#39; : blueEntries.map(function(en){ return makeItem(en,&#39;blue&#39;); }).join(&#39;&#39;)) +
+        &#39;</div>&#39; +
+        &#39;<div><div class=&quot;history-col-header&quot; style=&quot;color:#c81e1e&quot;>Questionable</div>&#39; +
+          (redEntries.length === 0 ? &#39;<p class=&quot;empty-col&quot;>None yet</p>&#39; : redEntries.map(function(en){ return makeItem(en,&#39;red&#39;); }).join(&#39;&#39;)) +
+        &#39;</div>&#39; +
+      &#39;</div>&#39;;
+    }
+
+    function openHistoryDetail(id) {
+      var entry = null;
+      for (var i = 0; i < history.length; i++) {
+        if (history[i].id === id) { entry = history[i]; break; }
+      }
+      if (!entry) return;
+
+      document.getElementById(&#39;detail-meta&#39;).textContent = entry.date;
+      var preview = entry.exact || entry.situation || &#39;&#39;;
+      var echo = preview.length > 220 ? preview.slice(0,220) + &#39;…&#39; : preview;
+      document.getElementById(&#39;detail-echo&#39;).textContent = &#39;&quot;&#39; + echo + &#39;&quot;&#39;;
+      renderCards(document.getElementById(&#39;detail-genuine&#39;), entry.result &amp;&amp; entry.result.genuine, &#39;blue&#39;);
+      renderCards(document.getElementById(&#39;detail-questionable&#39;), entry.result &amp;&amp; entry.result.questionable, &#39;red&#39;);
+      document.getElementById(&#39;detail-verdict&#39;).textContent = (entry.result &amp;&amp; entry.result.summary) || &#39;&#39;;
+
+      showView(&#39;history-detail&#39;);
+    }
+  </script>
+</body>
+</html>"
+        sandbox="allow-scripts allow-same-origin allow-forms"
+        title="GasLit App"
+      ></iframe>
+      <div class="home-indicator">
+        <div class="home-bar"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
